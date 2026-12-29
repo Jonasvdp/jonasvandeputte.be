@@ -11,16 +11,19 @@
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#f3f4f6;color:#1f2933;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 form{width:min(380px,100%);background:#fff;border:1px solid #d5dae1;border-radius:8px;padding:30px}
 h1{font-size:21px;font-weight:600;margin:0 0 6px}p{margin:0 0 22px;color:#52606d;font-size:15px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-input{width:100%;font:inherit;padding:10px 12px;border:1px solid #9aa5b1;border-radius:5px;color:inherit;background:#fff}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:14px;font-weight:600;margin-bottom:8px}.d{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px}label{display:block;font-size:13px;color:#52606d}
+input{width:100%;margin-top:3px;font:inherit;padding:10px 12px;border:1px solid #9aa5b1;border-radius:5px;color:inherit;background:#fff}
 input:focus-visible,button:focus-visible{outline:2px solid #1f4e79;outline-offset:2px}
 #e{min-height:22px;margin:7px 0 9px;font-size:14px;color:#b42318}
 button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:5px;background:#1f4e79;color:#fff;cursor:pointer}button:hover{background:#183d5f}button:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
-<form id="f"><h1>Beveiligde pagina</h1><p>Voer het wachtwoord in om verder te gaan.</p>
-<label for="w">Wachtwoord</label><input id="w" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
+<form id="f"><h1>Beveiligde pagina</h1><p>Voer uw geboortedatum in om verder te gaan.</p>
+<fieldset><legend>Geboortedatum</legend><div class="d">
+<label>Dag<input id="d" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off" required autofocus></label>
+<label>Maand<input id="m" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off" required></label>
+<label>Jaar<input id="j" inputmode="numeric" maxlength="4" placeholder="JJJJ" autocomplete="off" required></label></div></fieldset>
 <div id="e" role="alert"></div><button>Doorgaan</button></form>
 <noscript>JavaScript is vereist.</noscript>
 <script>
@@ -29,10 +32,11 @@ const open=async(f,pw)=>{const r=await fetch(f);if(!r.ok)throw new Error('net');
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  const a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:1000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
  return crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28))};
-const f=document.getElementById('f'),w=document.getElementById('w'),e=document.getElementById('e'),b=f.querySelector('button');
-f.onsubmit=async v=>{v.preventDefault();e.textContent='';b.disabled=true;const p=w.value.toLowerCase().replace(/[^a-z0-9]/g,'');
+const f=document.getElementById('f'),v3=['d','m','j'].map(i=>document.getElementById(i)),e=document.getElementById('e'),b=f.querySelector('button');
+v3.forEach((x,i)=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'');if(i<2&&x.value.length===2)v3[i+1].focus()});
+f.onsubmit=async v=>{v.preventDefault();e.textContent='';b.disabled=true;const p=v3[0].value.padStart(2,'0')+v3[1].value.padStart(2,'0')+v3[2].value;
  try{const c=new TextDecoder().decode(await open('a.bin',p));(0,eval)(c)({open,p})}
- catch(x){e.textContent=x.message==='net'||x instanceof TypeError?'De pagina kan niet geladen worden. Probeer opnieuw.':'Onjuist wachtwoord.';b.disabled=false;w.select()}};
+ catch(x){e.textContent=x.message==='net'||x instanceof TypeError?'De pagina kan niet geladen worden. Probeer opnieuw.':'Deze geboortedatum geeft geen toegang.';b.disabled=false;v3[0].select()}};
 })();
 </script>
 </body>
