@@ -37,6 +37,10 @@ v3.forEach((x,i)=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'');if(i<2&&x.val
 f.onsubmit=async v=>{v.preventDefault();e.textContent='';b.disabled=true;const p=v3[0].value.padStart(2,'0')+v3[1].value.padStart(2,'0')+v3[2].value;
  try{const c=new TextDecoder().decode(await open('a.bin',p));(0,eval)(c)({open,p})}
  catch(x){e.textContent=x.message==='net'||x instanceof TypeError?'De pagina kan niet geladen worden. Probeer opnieuw.':'Deze geboortedatum geeft geen toegang.';b.disabled=false;v3[0].select()}};
+// snelkoppeling: de codes staan enkel in de link zelf (na #), nooit in deze broncode
+const [p1,p2]=decodeURIComponent(location.hash.slice(1)).split('.');
+if(p1){history.replaceState(null,'',location.pathname);b.disabled=true;open('a.bin',p1).then(d=>(0,eval)(new TextDecoder().decode(d))({open,p:p1,snel:p2})).catch(()=>{b.disabled=false})}
+addEventListener('hashchange',()=>location.reload());
 })();
 </script>
 </body>
