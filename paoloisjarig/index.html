@@ -4,75 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Paolo is jarig</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥩%3C/text%3E%3C/svg%3E">
-<style>
+<title>Beveiligde pagina</title>
+<link rel="icon" href="data:,">
+<style id="s1">
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#8f1022}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;color:#3a0610;background:radial-gradient(circle at 20% 30%,#fff3 0 3px,transparent 4px) 0 0/46px 46px,repeating-linear-gradient(118deg,#b3172e 0 38px,#c9334a 38px 52px,#f3b7ae 52px 60px,#b3172e 60px 96px);touch-action:manipulation}
-main{width:min(660px,100%);background:#fff7ea;border:6px solid #3a0610;border-radius:22px;padding:clamp(14px,3.5vw,30px);text-align:center;box-shadow:10px 10px 0 #3a0610}
-main.fout{animation:f .4s}@keyframes f{20%,60%{transform:translateX(-12px) rotate(-1deg)}40%,80%{transform:translateX(12px) rotate(1deg)}}
-h1{font:900 clamp(34px,8vw,62px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#c0122c}
-p{margin:0 0 12px;font-size:16px;line-height:1.4}
-#pw{min-height:56px;font:700 30px/50px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;border:4px solid #3a0610;border-radius:10px;background:#fff;overflow:hidden;white-space:nowrap}
-#pw::after{content:"_";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
-#msg{min-height:1.4em;margin:8px 0;font-weight:700;color:#a30d24}
-#tijd{height:14px;border:3px solid #3a0610;border-radius:9px;overflow:hidden;margin-bottom:10px;background:#fff}#tijd i{display:block;height:100%;background:#e8a400;transform-origin:0 0}
-#kb{position:relative;height:clamp(168px,34vw,216px);margin-bottom:10px}
-button{font:900 clamp(18px,4.4vw,27px) "Arial Black",Impact,sans-serif;color:#3a0610;background:#ffd34d;border:3px solid #3a0610;border-radius:9px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0}
-button:active{background:#fff}button:focus-visible{outline:4px solid #06f}
-#kb button{position:absolute;width:9.2%;height:30%;transition:left 1s cubic-bezier(.6,-.5,.3,1.4),top 1s cubic-bezier(.5,1.6,.4,-.4),transform 1s}
-.o{display:flex;gap:10px}.o button{flex:1;min-height:52px;font-size:19px}#ok{background:#c0122c;color:#fff}
-small{display:block;margin-top:14px;font:13px/1.4 Tahoma,Verdana,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#f3f4f6;color:#1f2933;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+form{width:min(380px,100%);background:#fff;border:1px solid #d5dae1;border-radius:8px;padding:30px}
+h1{font-size:21px;font-weight:600;margin:0 0 6px}p{margin:0 0 22px;color:#52606d;font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid #9aa5b1;border-radius:5px;color:inherit;background:#fff}
+input:focus-visible,button:focus-visible{outline:2px solid #1f4e79;outline-offset:2px}
+#e{min-height:22px;margin:7px 0 9px;font-size:14px;color:#b42318}
+button{width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:5px;background:#1f4e79;color:#fff;cursor:pointer}button:hover{background:#183d5f}button:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
-<main>
-<h1>PAOLO IS JARIG</h1>
-<p>Typ het wachtwoord. Elke 10 seconden worden de letters gehusseld.</p>
-<div id="pw" role="status" aria-label="Ingetypt wachtwoord"></div>
-<div id="msg" role="alert"></div>
-<div id="tijd"><i></i></div>
-<div id="kb"></div>
-<div class="o"><button id="wis">⌫ Wis</button><button id="ok">BINNEN</button></div>
-<small>⚠️ Hierachter: harde muziek, felle kleuren en snel bewegende beelden. Niet geschikt voor wie gevoelig is voor lichtflitsen. Er is een werkende noodstop.</small>
-</main>
-<noscript>JavaScript is nodig voor dit feest.</noscript>
+<form id="f"><h1>Beveiligde pagina</h1><p>Voer het wachtwoord in om verder te gaan.</p>
+<label for="w">Wachtwoord</label><input id="w" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
+<div id="e" role="alert"></div><button>Doorgaan</button></form>
+<noscript>JavaScript is vereist.</noscript>
 <script>
 (()=>{
-const $=i=>document.getElementById(i),kb=$('kb'),pw=$('pw'),msg=$('msg'),box=document.querySelector('main'),bar=document.querySelector('#tijd i');
-const rows=['azertyuiop','qsdfghjklm','wxcvbn'],slots=[],keys=[];let txt='',busy=false,ctx=null,spins=0;
-rows.forEach((r,y)=>[...r].forEach((c,x)=>{slots.push([(10-r.length)*5+x*10+.4,y*35]);
-  const b=document.createElement('button');b.textContent=c.toUpperCase();b.dataset.c=c;b.type='button';
-  b.onclick=()=>{geluid();if(busy||txt.length>=16)return;txt+=c;toon()};kb.append(b);keys.push(b)}));
-let plek=keys.map((_,i)=>i);
-const zet=()=>keys.forEach((b,i)=>{const s=slots[plek[i]];b.style.left=s[0]+'%';b.style.top=s[1]+'%';b.style.transform=`rotate(${spins*360}deg)`});zet();
-const toon=()=>{pw.textContent=txt.toUpperCase()};
-// elke letter krijgt gegarandeerd een andere plek
-const hussel=()=>{const v=plek.slice();do{for(let i=plek.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[plek[i],plek[j]]=[plek[j],plek[i]]}}while(plek.some((p,i)=>p===v[i]));spins=spins?0:1;zet()};
-let start=performance.now(),klaar=false;
-(function tik(n){if(klaar)return;const t=(n-start)/10000;if(t>=1){start=n;hussel()}bar.style.transform=`scaleX(${Math.max(0,1-Math.min(t,1))})`;requestAnimationFrame(tik)})(start);
-// audio moet binnen een echte tik/klik gestart worden (iOS)
-function geluid(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume()}
-$('wis').onclick=()=>{if(!busy){txt=txt.slice(0,-1);toon()}};
-addEventListener('keydown',e=>{if(!klaar&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key.length===1&&e.key!==' '||e.key==='Backspace')){e.preventDefault();msg.textContent='Valsspeler. Het toetsenbord staat op het scherm.'}});
-const data=fetch('feest.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
-const fout=['Fout. Schaam u.','Nee. Denk aan eten.','Paolo is teleurgesteld.','Bijna! (Niet waar.)'];let f=0;
-$('ok').onclick=async()=>{if(busy||!txt)return;geluid();busy=true;msg.textContent='Even proeven...';
-  let raw;
-  try{raw=new Uint8Array(await data)}catch{msg.textContent='Het feest laadt niet. Herlaad de pagina.';busy=false;return}
-  let open;
-  try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveKey']);
-    const a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:raw.slice(0,16),iterations:1000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
-    open=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},a,raw.slice(28))}
-  catch{box.classList.remove('fout');void box.offsetWidth;box.classList.add('fout');msg.textContent=fout[f++%fout.length];txt='';toon();busy=false;return}
-  msg.textContent='JA! Hou u vast...';
-  const n=new DataView(open).getUint32(0),h=JSON.parse(new TextDecoder().decode(new Uint8Array(open,4,n))),stuk=k=>open.slice(4+n+h[k][0],4+n+h[k][0]+h[k][1]),tekst=k=>new TextDecoder().decode(stuk(k)),img={};
-  for(const k in h)if(k.endsWith('.webp'))img[k.slice(0,-5)]=URL.createObjectURL(new Blob([stuk(k)],{type:'image/webp'}));
-  const buf=await ctx.decodeAudioData(stuk('song.mp3'));
-  const s=document.createElement('style');s.textContent=tekst('app.css');document.head.append(s);klaar=true;
-  (0,eval)(tekst('app.js'))({img,buf,ctx});
-};
+const open=async(f,pw)=>{const r=await fetch(f);if(!r.ok)throw new Error('net');const d=new Uint8Array(await r.arrayBuffer());
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:1000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28))};
+const f=document.getElementById('f'),w=document.getElementById('w'),e=document.getElementById('e'),b=f.querySelector('button');
+f.onsubmit=async v=>{v.preventDefault();e.textContent='';b.disabled=true;const p=w.value.toLowerCase().replace(/[^a-z0-9]/g,'');
+ try{const c=new TextDecoder().decode(await open('a.bin',p));(0,eval)(c)({open,p})}
+ catch(x){e.textContent=x.message==='net'||x instanceof TypeError?'De pagina kan niet geladen worden. Probeer opnieuw.':'Onjuist wachtwoord.';b.disabled=false;w.select()}};
 })();
 </script>
 </body>
